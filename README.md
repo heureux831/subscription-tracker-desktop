@@ -14,7 +14,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/yourusername/subscription-tracker-desktop?style=flat-square)](https://github.com/yourusername/subscription-tracker-desktop)
 [![GitHub forks](https://img.shields.io/github/forks/yourusername/subscription-tracker-desktop?style=flat-square)](https://github.com/yourusername/subscription-tracker-desktop)
 
-[下载最新版本](#下载) • [使用指南](#使用指南) • [功能特性](#功能特性) • [常见问题](#常见问题)
+[下载最新版本](#下载) • [使用指南](#使用指南) • [功能特性](#功能特性)
 
 </div>
 
