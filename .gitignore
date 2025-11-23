@@ -2,7 +2,9 @@
 node_modules/
 /.pnp
 .pnp.js
+.claude
 
+Claude.md
 # Testing
 /coverage
 
@@ -10,6 +12,9 @@ node_modules/
 /dist
 /dist-ssr
 *.local
+
+package-lock.json
+
 
 # Editor directories and files
 .vscode/*

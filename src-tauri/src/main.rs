@@ -10,7 +10,6 @@ use tauri::Manager;
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_shell::init())
-        .manage(SubscriptionManager::new())
         .invoke_handler(tauri::generate_handler![
             subscription_manager::add_subscription,
             subscription_manager::get_all_subscriptions,
@@ -22,6 +21,10 @@ fn main() {
             subscription_manager::get_by_category,
             subscription_manager::search_subscriptions
         ])
+        .setup(|app| {
+            app.manage(std::sync::Mutex::new(SubscriptionManager::new()));
+            Ok(())
+        })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

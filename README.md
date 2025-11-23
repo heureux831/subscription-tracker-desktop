@@ -1,123 +1,196 @@
-# 订阅服务记录器 - 桌面版
+# 订阅服务记录器 📊
 
-一个美观、功能强大的 macOS 桌面应用，帮助您轻松管理所有订阅服务。
+<div align="center">
 
-## ✨ 特性
+![订阅服务记录器 Logo](https://img.shields.io/badge/订阅-记录器-blue?style=for-the-badge)
+![Tauri](https://img.shields.io/badge/Tauri-2.0+-orange?style=for-the-badge&logo=tauri)
+![React](https://img.shields.io/badge/React-18+-blue?style=for-the-badge&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5+-blue?style=for-the-badge&logo=typescript)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-- 🎨 **现代化界面** - 简洁优雅的 macOS 原生风格设计
-- 📊 **可视化图表** - 饼图展示费用分布，一目了然
-- 💰 **智能统计** - 自动计算月度和年度总费用
-- 🏷️ **分类管理** - 按类别组织订阅，快速查看
-- 🔍 **快速搜索** - 实时搜索订阅服务
-- ➕ **简单添加** - 一键添加新订阅
-- ✏️ **便捷编辑** - 点击即可编辑订阅信息
-- 🗂️ **数据持久化** - 本地安全存储，数据隐私保护
+**一个现代化的跨平台订阅服务管理工具，帮助您轻松管理所有订阅开支**
 
-## 📸 界面预览
+[![GitHub release](https://img.shields.io/github/v/release/yourusername/subscription-tracker-desktop?style=flat-square)](https://github.com/yourusername/subscription-tracker-desktop/releases)
+[![GitHub stars](https://img.shields.io/github/stars/yourusername/subscription-tracker-desktop?style=flat-square)](https://github.com/yourusername/subscription-tracker-desktop)
+[![GitHub forks](https://img.shields.io/github/forks/yourusername/subscription-tracker-desktop?style=flat-square)](https://github.com/yourusername/subscription-tracker-desktop)
 
-主界面展示：
-- 顶部统计卡片：实时显示月总费用、年总费用和订阅数量
-- 左侧列表：所有订阅服务，支持点击编辑
-- 右侧面板：费用分布图表和分类统计
+[下载最新版本](#下载) • [使用指南](#使用指南) • [功能特性](#功能特性) • [常见问题](#常见问题)
 
-## 🚀 运行要求
+</div>
 
-- Rust 1.70+
-- Node.js 18+
-- macOS 10.15+
+## ✨ 功能特性
 
-## 📦 安装依赖
+### 🎯 核心功能
+- **订阅管理**：添加、编辑、删除订阅服务
+- **智能统计**：实时计算月度/年度总支出
+- **分类管理**：自定义订阅分类，按类别统计分析
+- **可视化图表**：直观的费用分布饼图和进度条
+- **搜索过滤**：快速查找特定订阅
+- **本地存储**：数据安全存储在本地，无需联网
+
+### 🎨 用户体验
+- **现代化界面**：采用流行的毛玻璃效果和渐变设计
+- **响应式布局**：适配不同屏幕尺寸
+- **紧凑视图**：一次性查看更多订阅信息
+- **流畅动画**：精心设计的交互动效
+- **快捷操作**：支持键盘快捷键
+
+### 🛡️ 安全与隐私
+- **本地优先**：所有数据存储在本地，不上传云端
+- **开源透明**：代码完全开源，可自行审查
+- **跨平台支持**：Windows、macOS、Linux全平台支持
+
+## 🚀 快速开始
+
+### 系统要求
+
+- **Windows**: Windows 10 或更高版本
+- **macOS**: macOS 10.15 或更高版本
+- **Linux**: 支持主流发行版（Ubuntu、Fedora、Arch等）
+
+### 下载安装
+
+#### 📦 从 GitHub Releases 下载（推荐）
+
+1. 访问 [Releases 页面](https://github.com/yourusername/subscription-tracker-desktop/releases)
+2. 根据您的操作系统下载对应版本：
+   - **Windows**: `subscription-tracker-x.x.x-x64-setup.exe`
+   - **macOS**: `subscription-tracker-x.x.x-x64.dmg`
+   - **Linux**: `subscription-tracker-x.x.x-x64.deb` (Ubuntu/Debian) 或 `.rpm` (Fedora)
+
+#### 🐧 Linux 包管理器安装
 
 ```bash
-# 安装 Rust 依赖
-cd src-tauri
-cargo build
+# Ubuntu/Debian
+wget https://github.com/yourusername/subscription-tracker-desktop/releases/latest/download/subscription-tracker-x.x.x-x64.deb
+sudo dpkg -i subscription-tracker-x.x.x-x64.deb
 
-# 安装前端依赖
-cd ..
+# Fedora
+wget https://github.com/yourusername/subscription-tracker-desktop/releases/latest/download/subscription-tracker-x.x.x-x64.rpm
+sudo rpm -i subscription-tracker-x.x.x-x64.rpm
+```
+
+### 首次使用
+
+1. **启动应用**：安装完成后启动"订阅服务记录器"
+2. **添加订阅**：点击右上角"添加订阅"按钮
+3. **填写信息**：输入订阅名称、价格、分类等信息
+4. **保存记录**：点击"保存"完成添加
+5. **查看统计**：在右侧查看费用分布和分类统计
+
+## 📖 使用指南
+
+### 基本操作
+
+#### 添加订阅服务
+
+1. 点击主界面右上角的 **"添加订阅"** 按钮
+2. 填写订阅信息：
+   - **服务名称***：订阅服务的名称
+   - **价格***：订阅费用
+   - **计费周期***：月付、年付或周付
+   - **分类***：自定义分类标签
+   - **开始日期***：订阅开始日期
+   - **结束日期**：可选，订阅的结束日期
+   - **描述**：可选，添加备注信息
+3. 点击 **"保存"** 完成添加
+
+#### 编辑订阅
+
+- 在订阅列表中点击任意订阅条目即可编辑
+- 修改完成后点击"保存"
+
+#### 删除订阅
+
+1. 鼠标悬停在要删除的订阅条目上
+2. 点击右侧出现的 **删除按钮** 🗑️
+3. 确认删除操作
+
+#### 搜索订阅
+
+- 在搜索框中输入关键词可快速查找订阅
+- 支持按名称、分类、描述搜索
+- 点击"清除筛选"按钮恢复完整列表
+
+### 高级功能
+
+#### 分类过滤
+
+- 在右侧分类统计中点击任意分类
+- 主列表将自动过滤显示该分类下的订阅
+- 再次点击"清除筛选"恢复所有订阅
+
+#### 统计分析
+
+**顶部统计卡片**：
+- 实时显示当前月度和年度总支出
+- 显示订阅总数
+
+**费用分布图表**：
+- 饼图显示各分类的费用占比
+- 鼠标悬停查看详细金额
+
+**分类统计列表**：
+- 显示每个分类的订阅数量和月费用
+- 进度条直观显示费用相对比例
+- 点击分类可快速过滤
+
+### 数据管理
+
+#### 数据存储位置
+
+- **Windows**: `%APPDATA%/subscription-tracker/subscriptions.json`
+- **macOS**: `~/Library/Application Support/subscription-tracker/subscriptions.json`
+- **Linux**: `~/.local/share/subscription-tracker/subscriptions.json`
+
+#### 备份数据
+
+1. 找到上述数据存储位置的 `subscriptions.json` 文件
+2. 复制该文件到安全位置作为备份
+3. 恢复时将备份文件复制回原位置即可
+
+
+## 🛠️ 开发信息
+
+### 技术栈
+- **前端**: React 18 + TypeScript + Tailwind CSS
+- **后端**: Rust + Tauri 2.0
+- **构建**: Vite
+- **UI**: shadcn/ui
+- **图表**: Chart.js
+
+### 开发环境
+```bash
+# 克隆仓库
+git clone https://github.com/heureux831/subscription-tracker-desktop.git
+cd subscription-tracker-desktop
+
+# 安装依赖
 npm install
-```
 
-## 🔧 开发模式
+# 开发模式
+npm run tauri:dev
 
-```bash
-# 同时运行前端和后端
-npm run tauri dev
-```
-
-## 📦 构建应用
-
-```bash
-# 构建生产版本
+# 构建应用
 npm run tauri build
 ```
 
-构建完成后，安装包将生成在 `src-tauri/target/release/bundle/` 目录下。
+### 贡献指南
+1. Fork 本仓库
+2. 创建功能分支 (`git checkout -b feature/AmazingFeature`)
+3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
+4. 推送到分支 (`git push origin feature/AmazingFeature`)
+5. 创建 Pull Request
 
-## 🗂️ 项目结构
+## 📄 许可证
 
-```
-subscription-tracker-desktop/
-├── src/
-│   └── main.js              # 前端主逻辑
-├── src-tauri/
-│   ├── src/
-│   │   ├── main.rs          # Rust 主入口
-│   │   ├── models.rs        # 数据模型
-│   │   └── subscription_manager.rs  # 订阅管理逻辑
-│   ├── Cargo.toml           # Rust 依赖配置
-│   ├── tauri.conf.json      # Tauri 配置
-│   └── build.rs             # 构建脚本
-├── index.html               # 主页面
-├── package.json             # 前端依赖
-├── vite.config.js           # Vite 配置
-└── README.md
-```
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
 
-## 🎯 使用指南
+## 🙏 致谢
 
-### 添加订阅
+- [Tauri](https://tauri.app/) - 跨平台应用开发框架
+- [React](https://reactjs.org/) - 用户界面库
+- [Tailwind CSS](https://tailwindcss.com/) - CSS 框架
+- [shadcn/ui](https://ui.shadcn.com/) - UI 组件库
+- [Chart.js](https://www.chartjs.org/) - 图表库
 
-1. 点击"添加订阅"按钮
-2. 填写服务名称、价格、计费周期等基本信息
-3. 选择分类（如：视频、音乐、软件等）
-4. 设置开始日期
-5. 可选择添加结束日期和描述
-6. 点击保存
-
-### 编辑订阅
-
-1. 在订阅列表中点击要编辑的订阅
-2. 修改相关信息
-3. 点击保存
-
-### 搜索订阅
-
-1. 在搜索框输入关键词
-2. 支持搜索名称、分类和描述
-
-### 查看统计
-
-- 顶部统计卡片实时更新
-- 右侧饼图显示分类费用分布
-- 分类列表显示每个分类的详细信息
-
-## 💡 技术栈
-
-- **后端**: Rust + Tauri
-- **前端**: HTML + CSS + JavaScript
-- **图表**: Chart.js
-- **构建工具**: Vite
-- **数据存储**: JSON (本地文件)
-
-## 📝 许可证
-
-MIT License
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-## 📞 联系方式
-
-如有问题，请联系开发者。

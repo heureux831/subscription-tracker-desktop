@@ -59,10 +59,18 @@ pub fn add_subscription(
     manager: State<'_, Mutex<SubscriptionManager>>,
     subscription: Subscription,
 ) -> Result<ApiResponse<Subscription>, String> {
-    let mut manager = manager.lock().map_err(|e| e.to_string())?;
+    println!("🔥 Backend: add_subscription called with: {:?}", subscription);
+
+    let manager = manager.lock().map_err(|e| {
+        println!("🔥 Backend: Failed to acquire lock: {}", e);
+        e.to_string()
+    })?;
 
     let mut subscriptions = manager.load_subscriptions();
+    println!("🔥 Backend: Loaded {} subscriptions", subscriptions.len());
+
     let id = SubscriptionManager::get_next_id(&subscriptions);
+    println!("🔥 Backend: Generated new ID: {}", id);
 
     let new_subscription = Subscription {
         id: Some(id),
@@ -76,11 +84,16 @@ pub fn add_subscription(
         created_at: Some(Utc::now().to_rfc3339()),
     };
 
+    println!("🔥 Backend: Created new subscription: {:?}", new_subscription);
     subscriptions.push(new_subscription.clone());
 
     manager.save_subscriptions(&subscriptions)
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| {
+            println!("🔥 Backend: Failed to save subscriptions: {}", e);
+            e.to_string()
+        })?;
 
+    println!("🔥 Backend: Successfully saved subscription");
     Ok(ApiResponse::success(new_subscription))
 }
 
@@ -110,7 +123,7 @@ pub fn update_subscription(
     id: u64,
     subscription: Subscription,
 ) -> Result<ApiResponse<Subscription>, String> {
-    let mut manager = manager.lock().map_err(|e| e.to_string())?;
+    let manager = manager.lock().map_err(|e| e.to_string())?;
     let mut subscriptions = manager.load_subscriptions();
 
     let index = subscriptions.iter().position(|s| s.id == Some(id));
@@ -145,7 +158,7 @@ pub fn delete_subscription(
     manager: State<'_, Mutex<SubscriptionManager>>,
     id: u64,
 ) -> Result<ApiResponse<bool>, String> {
-    let mut manager = manager.lock().map_err(|e| e.to_string())?;
+    let manager = manager.lock().map_err(|e| e.to_string())?;
     let mut subscriptions = manager.load_subscriptions();
 
     let initial_len = subscriptions.len();
